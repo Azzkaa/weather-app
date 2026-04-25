@@ -12,9 +12,9 @@ function createWindow() {
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
 
   // FIX: The "Safe Path" for the icon in both dev and production
-  const iconPath = app.isPackaged 
-    ? path.join(process.resourcesPath, 'public/cat-icon.ico') 
-    : path.join(__dirname, 'public/cat-icon.ico');
+  const iconPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'public/cat.png')
+    : path.join(__dirname, 'public/cat.png');
 
   const appIcon = nativeImage.createFromPath(iconPath);
 

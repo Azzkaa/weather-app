@@ -123,6 +123,30 @@
   box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
 }
 
+/* 1. Move these OUTSIDE and ABOVE the keyframes */
+.cloud-img {
+  position: absolute;
+  top: 50px;
+  right: 25px;
+  width: 120px;
+  height: auto;
+  z-index: 5;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.1));
+}
+
+.sun-img {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: auto;
+  z-index: 5;
+  /* Positive number */
+  image-rendering: pixelated;
+}
+
+/* 2. Keyframes should ONLY contain the animation steps */
 @keyframes bobIdle {
 
   0%,

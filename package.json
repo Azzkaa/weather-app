@@ -36,7 +36,14 @@
       "package.json"
     ],
     "win": {
-      "target": "dir"
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "CatWeather.exe",
+      "icon": "public/cat.png"
     },
     "asar": false,
     "directories": {

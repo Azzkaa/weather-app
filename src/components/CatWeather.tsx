@@ -4,17 +4,30 @@ import './CatWeather.css';
 
 const CatWeather = () => {
   const [temperature, setTemperature] = useState<number | null>(null);
+  const [precipitation, setPrecipitation] = useState<number | null>(null);
+  const [isDaytime, setIsDaytime] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchWeather = async () => {
       try {
-        // Tabuk coordinates locked in
         const response = await axios.get(
-          'https://api.open-meteo.com/v1/forecast?latitude=28.38&longitude=36.56&current_weather=true'
+          'https://api.open-meteo.com/v1/forecast?latitude=28.38&longitude=36.56&current_weather=true&hourly=precipitation_probability'
         );
-        setTemperature(Math.round(response.data.current_weather.temperature));
+        
+        const current = response.data.current_weather;
+        const hour = new Date().getHours();
+        
+        // FIX: Get the specific probability for the current hour from the hourly array
+        const hourlyProb = response.data.hourly.precipitation_probability[hour];
+        
+        setTemperature(Math.round(current.temperature));
+        setPrecipitation(hourlyProb); // Now this is a real number (0-100)
+        
+        const day = hour >= 7 && hour <= 18; 
+        setIsDaytime(day);
       } catch (e) {
-        setTemperature(22); // Fallback so we don't have a blank field
+        setTemperature(22);
+        setPrecipitation(0);
       }
     };
     fetchWeather();
@@ -27,18 +40,31 @@ const CatWeather = () => {
   };
 
   return (
-    <div className="cat-weather-container">
+    <div
+      className="cat-weather-container"
+      style={{ backgroundColor: isDaytime ? '#D8B4FE' : '#4B3F72' }}
+    >
       {/* Draggable handle is behind the caption so you don't accidentally close */}
       <div className="drag-handle" />
       <button className="exit-btn" onClick={closeApp}>×</button>
 
       {/* CLOUDS */}
-      <div className="pixel-cloud cloud-1" />
-      <div className="pixel-cloud cloud-2" />
+      {precipitation != null && precipitation > 0 ? (
+        precipitation > 5 ? (
+          <img src="small_cloud.png" className="cloud-img" alt="Small Cloud" />
+        ) : (
+          <img src="big_cloud.png" className="cloud-img" alt="Big Cloud" />
+        )
+      ) : null}
+
+      {/* SUN */}
+      {isDaytime && precipitation === 0 && (
+        <img src="sun.png" className="sun-img" alt="Sun" />
+      )}
 
       <div className="cat-main-content">
         {/* FIXED: Reference your actual image like this */}
-        <img src="./cat.png" className="actual-cat-image" alt="Tabuk Cat" />
+        <img src="cat.png" className="actual-cat-image" alt="Tabuk Cat" />
 
         <div className="temperature-heart">
           <div className="pixel-heart-shape" />

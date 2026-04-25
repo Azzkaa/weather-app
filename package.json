@@ -1,0 +1,46 @@
+{
+  "name": "weather-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cute Cat Weather Widget",
+  "author": "Azka",
+  "type": "module",
+  "main": "electron.ts",
+  "scripts": {
+    "dev": "vite",
+    "electron:start": "electron .",
+    "build": "tsc && vite build",
+    "electron:build": "tsc && vite build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "axios": "^1.15.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.60",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^5.0.3",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  },
+  "build": {
+    "appId": "com.azka.weatherapp",
+    "productName": "CatWeather",
+    "files": [
+      "dist/**/*",
+      "electron.ts",
+      "preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "dir"
+    },
+    "asar": false,
+    "directories": {
+      "output": "dist-app"
+    }
+  }
+}

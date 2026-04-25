@@ -1,0 +1,15 @@
+directories:
+  output: dist-app
+  buildResources: build
+appId: com.azka.weatherapp
+productName: CatWeather
+files:
+  - filter:
+      - dist/**/*
+      - electron.ts
+      - preload.js
+      - package.json
+win:
+  target: dir
+asar: false
+electronVersion: 41.3.0

@@ -1,0 +1,10 @@
+.app-container {
+  -webkit-app-region: drag;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+  width: 350px;
+  background-color: #E6E0F5;
+  border-radius: 20px;
+}

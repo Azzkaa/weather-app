@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.cat-weather-container {
+  width: 300px;
+  /* Slightly wider to accommodate the real cat */
+  height: 380px;
+  position: relative;
+  font-family: 'Press Start 2P', cursive;
+  overflow: hidden;
+  /* Stops scrollbars */
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drag-handle {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 50px;
+  -webkit-app-region: drag;
+  z-index: 1;
+  /* Drag handle at top */
+}
+
+.exit-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  -webkit-app-region: no-drag;
+  /* MUST be no-drag to be clickable */
+  z-index: 100;
+  background: #FF69B4;
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+/* CLOUDS */
+.pixel-cloud {
+  position: absolute;
+  background: white;
+  border-radius: 10px;
+  opacity: 0.3;
+  z-index: -1;
+  animation: floatClouds 20s infinite linear;
+}
+
+.cloud-1 {
+  width: 70px;
+  height: 25px;
+  top: 40px;
+}
+
+.cloud-2 {
+  width: 50px;
+  height: 18px;
+  top: 110px;
+  animation-duration: 30s;
+}
+
+@keyframes floatClouds {
+  from {
+    left: -100px;
+  }
+
+  to {
+    left: 320px;
+  }
+}
+
+.cat-main-content {
+  position: relative;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bobIdle 2s infinite ease-in-out;
+}
+
+.actual-cat-image {
+  width: 200px;
+  /* Adjust size based on your cat.png dimensions */
+  /* CRUCIAL: Makes the image look pixelated, not blurry */
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.1));
+}
+
+.temperature-heart {
+  position: absolute;
+  top: -10px;
+  right: -20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pixel-heart-shape {
+  width: 60px;
+  height: 60px;
+  background: #FF69B4;
+  clip-path: polygon(0 20%, 20% 20%, 20% 0, 40% 0, 40% 20%, 60% 20%, 60% 0, 80% 0, 80% 20%, 100% 20%, 100% 60%, 80% 60%, 80% 70%, 70% 70%, 70% 80%, 60% 80%, 60% 90%, 50% 90%, 50% 100%, 40% 100%, 40% 90%, 30% 90%, 30% 80%, 20% 80%, 20% 70%, 10% 70%, 10% 60%, 0 60%);
+}
+
+.temp-value {
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  margin-top: -5px;
+}
+
+.weather-caption {
+  margin-top: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border: 4px solid #D8B4FE;
+  border-radius: 10px;
+  font-size: 8px;
+  color: #5b4a7d;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes bobIdle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}

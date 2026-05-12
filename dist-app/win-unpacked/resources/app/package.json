@@ -2,13 +2,11 @@
   "name": "weather-app",
   "private": true,
   "version": "1.0.0",
-  "description": "Cute Cat Weather Widget",
+  "description": "Cute pixel-art weather widget",
   "author": "Azka",
-  "type": "module",
-  "main": "electron.ts",
+  "main": "electron.cjs",
   "dependencies": {
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0",
-    "axios": "^1.15.2"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

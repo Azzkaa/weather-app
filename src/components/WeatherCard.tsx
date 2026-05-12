@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from '../hooks/useLocation';
 import { useWeather } from '../hooks/useWeather';
 import type { Unit } from '../types';
 import { conditionToCaption, toFahrenheit } from '../utils/weatherCodes';
@@ -9,18 +10,23 @@ import { SpeechBubble } from './SpeechBubble';
 import { TempBalloon } from './TempBalloon';
 import { TitleBar } from './TitleBar';
 
-const TABUK = { latitude: 28.3835, longitude: 36.555, locationName: 'Tabuk' };
-
 export function WeatherCard() {
   const [unit, setUnit] = useState<Unit>('C');
-  const { data, loading, error } = useWeather(TABUK);
+  const location = useLocation();
+  const { data, loading, error } = useWeather({
+    latitude: location.latitude,
+    longitude: location.longitude,
+    locationName: location.city,
+  });
 
   const tempDisplay =
     data == null ? null : unit === 'C' ? data.tempC : toFahrenheit(data.tempC);
 
   const condition = data?.condition ?? 'cloudy';
   const isDay = data?.isDay ?? true;
-  const caption = data ? conditionToCaption(condition) : 'Loading...';
+  const caption = data
+    ? conditionToCaption(condition, data.location)
+    : 'Loading...';
 
   const themeClass = isDay ? 'card--day' : 'card--night';
 

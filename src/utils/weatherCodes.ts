@@ -15,22 +15,26 @@ export function codeToCondition(code: number): Condition {
   return 'cloudy';
 }
 
-export function conditionToCaption(condition: Condition): string {
+export function conditionToCaption(
+  condition: Condition,
+  location?: string
+): string {
+  const where = location ? `in ${location}` : 'Today';
   switch (condition) {
     case 'sunny':
-      return "It's Sunny Today!";
+      return `It's Sunny ${where}!`;
     case 'partly-cloudy':
-      return "It's a Bit Cloudy!";
+      return `It's a Bit Cloudy ${where}!`;
     case 'cloudy':
-      return "It's Cloudy Today!";
+      return `It's Cloudy ${where}!`;
     case 'rainy':
-      return "It's Rainy Today!";
+      return `It's Rainy ${where}!`;
     case 'snowy':
-      return "It's Snowy Today!";
+      return `It's Snowy ${where}!`;
     case 'stormy':
-      return "It's Stormy Today!";
+      return `It's Stormy ${where}!`;
     case 'foggy':
-      return "It's Foggy Today!";
+      return `It's Foggy ${where}!`;
   }
 }
 

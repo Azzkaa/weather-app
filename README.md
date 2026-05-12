@@ -3,7 +3,7 @@
 > A cute pixel-art weather widget for your desktop — pinned to the corner of your screen, animated, and aware of your actual location.
 
 <p align="center">
-  <img src="docs/preview.gif" alt="CatWeather demo" width="320" />
+  <img src="docs/wether_gif.gif" alt="CatWeather demo" width="320" />
 </p>
 
 CatWeather is a small Electron + React desktop app I built to learn how to ship a polished cross-machine widget. It auto-detects each user's location via IP, fetches real-time weather from a no-key public API, and renders a hand-drawn pixel-art kitty in front of an animated sky — Day Mode when the sun is up, Night Mode after dusk. Friction-free: no installer, no signup, just a 74 MB portable `.exe`.
@@ -21,14 +21,6 @@ CatWeather is a small Electron + React desktop app I built to learn how to ship 
 - 🪟 **Frameless, transparent, always-on-top** Electron window — draggable by the title bar, lives in the corner of your screen.
 - 🥒 **System tray icon** — right-click for show/hide/quit. The window persists between sessions.
 - 💾 **Smart caching** — weather refreshes every 10 min, location every 12 h. Graceful offline fallback (Tabuk + cached weather).
-
-## 🖼️ Screenshots
-
-<p align="center">
-  <img src="docs/day.png" alt="Day mode" width="280" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="docs/night.png" alt="Night mode" width="280" />
-</p>
 
 ## 🛠️ Tech Stack
 

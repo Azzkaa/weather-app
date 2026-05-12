@@ -1,10 +1,424 @@
-.app-container {
-  -webkit-app-region: drag;
+/* ---------------------------------------------------------------
+   Pixel Weather Widget
+   --------------------------------------------------------------- */
+
+:root {
+  --card-w: 320px;
+  --card-h: 480px;
+
+  --day-frame: #c7a8df;
+  --day-frame-edge: #9e7fc1;
+  --day-bubble: #ffe9d4;
+
+  --night-frame: #6e5392;
+  --night-frame-edge: #3a275e;
+  --night-bubble: #f1c9d8;
+
+  --ink: #4a3771;
+  --ink-soft: #7a5fa3;
+}
+
+.app-shell {
+  width: 100vw;
+  height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 500px;
+  justify-content: center;
+  background: transparent;
+  padding: 10px;
+}
+
+/* ---------------------------------------------------------------
+   Card frame
+   --------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 4px solid var(--day-frame-edge);
+  box-shadow:
+    0 0 0 2px #fff inset,
+    6px 6px 0 rgba(0, 0, 0, 0.18);
+  background: var(--day-frame);
+  transition: background-color 600ms ease, border-color 600ms ease;
+}
+
+.card--night {
+  border-color: var(--night-frame-edge);
+  background: var(--night-frame);
+}
+
+.drag-region {
+  position: absolute;
+  inset: 0;
+  -webkit-app-region: drag;
+  z-index: 0;
+}
+
+/* ---------------------------------------------------------------
+   Title bar
+   --------------------------------------------------------------- */
+
+.title-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--day-frame);
+  border-bottom: 3px solid var(--day-frame-edge);
+  -webkit-app-region: drag;
+}
+
+.card--night .title-bar {
+  background: var(--night-frame);
+  border-bottom-color: var(--night-frame-edge);
+}
+
+.title-bar__title {
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  letter-spacing: 1px;
+}
+
+.title-bar__controls {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.unit-btn,
+.close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.unit-btn:hover,
+.close-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.unit-btn:active,
+.close-btn:active {
+  transform: translateY(1px);
+}
+
+.unit-btn--active {
+  background: #fff;
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.close-btn {
+  background: rgba(255, 105, 180, 0.6);
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+/* ---------------------------------------------------------------
+   Card body + sky background
+   --------------------------------------------------------------- */
+
+.card__body {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 10px 12px;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sky__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.sky--day .sky__image {
+  animation: skyPan 90s ease-in-out infinite alternate;
+}
+
+.sky--night .sky__image {
+  animation: skyPan 110s ease-in-out infinite alternate;
+}
+
+@keyframes skyPan {
+  from { background-position: 30% bottom; }
+  to   { background-position: 70% bottom; }
+}
+
+/* Rain */
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.raindrop {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  background: rgba(180, 210, 255, 0.9);
+  box-shadow: 0 0 2px rgba(180, 210, 255, 0.6);
+  animation: rainFall linear infinite;
+}
+
+.card--night .raindrop {
+  background: rgba(160, 190, 240, 0.9);
+}
+
+@keyframes rainFall {
+  0%   { transform: translateY(-20px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(540px); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------
+   Stage: character + temp hearts + floating hearts
+   --------------------------------------------------------------- */
+
+.card__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  -webkit-app-region: no-drag;
+}
+
+.character {
+  position: relative;
+  z-index: 4;
+  animation: charSway 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.22));
+}
+
+.card--night .character {
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.4)) brightness(0.92);
+}
+
+.character__img {
   width: 350px;
-  background-color: #E6E0F5;
-  border-radius: 20px;
+  height: auto;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  image-rendering: pixelated;
+  margin-bottom: -100px;
+}
+
+@keyframes charSway {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1, 1); }
+  25%      { transform: translateY(-1px) rotate(0deg) scale(1.012, 0.988); }
+  50%      { transform: translateY(0) rotate(1.5deg) scale(1, 1); }
+  75%      { transform: translateY(-1px) rotate(0deg) scale(1.012, 0.988); }
+}
+
+/* Temp hearts — clickable buttons */
+.temp-heart {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.22));
+}
+
+.temp-heart__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.temp-heart__value {
+  position: absolute;
+  /* bubble.png isn't centered in its bounding box — the heart sits
+     in the upper-left ~60%, so we offset to land on the visual center. */
+  top: 38%;
+  left: 42%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 400;
+  color: #4a3a78;
+  text-shadow:
+    1px 0 0 #fff,
+    -1px 0 0 #fff,
+    0 1px 0 #fff,
+    0 -1px 0 #fff,
+    1px 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  letter-spacing: 0;
+}
+
+.temp-heart--primary {
+  top: 14%;
+  left: -2%;
+  width: 92px;
+  height: 92px;
+  z-index: 3;
+  animation: bobHeart 3.6s ease-in-out infinite;
+}
+
+.temp-heart--secondary {
+  bottom: 28%;
+  right: -2%;
+  width: 56px;
+  height: 56px;
+  z-index: 3;
+  animation: bobHeart 4.4s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+.temp-heart--primary .temp-heart__value {
+  font-size: 13px;
+}
+
+.temp-heart--secondary .temp-heart__value {
+  font-size: 9px;
+}
+
+@keyframes bobHeart {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* Decorative floating hearts */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  display: block;
+  image-rendering: pixelated;
+  animation: floatHeart ease-in-out infinite;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.18));
+  --rot: 0deg;
+}
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+  50%      { transform: translateY(-6px) rotate(calc(var(--rot) + 6deg)); }
+}
+
+/* ---------------------------------------------------------------
+   Speech bubble
+   --------------------------------------------------------------- */
+
+.speech-bubble {
+  position: relative;
+  z-index: 3;
+  margin: 8px auto 0;
+  padding: 10px 14px;
+  background: var(--day-bubble);
+  border: 3px solid #fff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink);
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 3px var(--day-frame-edge),
+    4px 4px 0 rgba(0, 0, 0, 0.15);
+  -webkit-app-region: no-drag;
+  transition: transform 100ms ease;
+}
+
+.speech-bubble:active {
+  transform: translate(1px, 1px);
+}
+
+.card--night .speech-bubble {
+  background: var(--night-bubble);
+  box-shadow:
+    0 0 0 3px var(--night-frame-edge),
+    4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.speech-bubble__text {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.speech-bubble__heart {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.speech-bubble__heart--right {
+  animation-delay: -0.8s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+
+/* ---------------------------------------------------------------
+   Status line
+   --------------------------------------------------------------- */
+
+.status-line {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 4;
+}
+
+.status-line--error {
+  color: rgba(255, 220, 220, 0.85);
 }

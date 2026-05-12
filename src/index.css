@@ -1,1 +1,37 @@
-/* placeholder CSS for Vite entry */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  color: #4a3771;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
